@@ -35,4 +35,31 @@ def get_git_diff(repository_path: str) -> dict:
 
     return result
 
-print(get_git_diff("."))
+def git_commit(repository_path: str, file_paths: list, message: str) -> dict:
+     add_command=["git","add",*file_paths]
+
+     add_result= run_git_command(repository_path,add_command)
+
+     if not add_result["success"]:
+          return {
+            "success": False,
+            "stage_result": add_result,
+            "commit_result": None
+        }
+
+     git_command=["git","commit","-m",message]
+     commit_result=run_git_command(repository_path,git_command)
+
+     return {
+        "success": commit_result["success"],
+        "stage_result": add_result,
+        "commit_result": commit_result
+    }
+
+result = git_commit(
+    ".",
+    ["app/core/git.py"],
+    "Test git integration"
+)
+
+print(result)
