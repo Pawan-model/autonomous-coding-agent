@@ -37,6 +37,3 @@ Return exactly this structure:
     plan=json.loads(response)
     return plan
     
-task="Find the file_scan function and improve its implementation so that ignored directories are handled correctly."      
-repository_context="The repository contains app/repository/scanner.py, reader.py, and chunker.py. The scanner.py file contains the file_scan function. The repository uses Python."
-print(create_plan(task,repository_context))

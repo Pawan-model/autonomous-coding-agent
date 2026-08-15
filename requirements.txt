@@ -1,2 +1,4 @@
 google-genai
 dotenv
+fastapi 
+uvicorn

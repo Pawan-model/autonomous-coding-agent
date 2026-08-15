@@ -56,10 +56,9 @@ def git_commit(repository_path: str, file_paths: list, message: str) -> dict:
         "commit_result": commit_result
     }
 
-result = git_commit(
-    ".",
-    ["app/core/git.py"],
-    "Test git integration"
-)
+def get_git_log(repository_path: str) -> dict:
+    return run_git_command(
+        repository_path,
+        ["git", "log", "--oneline", "-5"]
+    )
 
-print(result)
