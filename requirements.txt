@@ -1,4 +1,6 @@
 google-genai
-dotenv
-fastapi 
+python-dotenv
+pydantic
+pytest
+fastapi
 uvicorn
